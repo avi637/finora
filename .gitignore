@@ -42,3 +42,6 @@ next-env.d.ts
 
 # agent tooling (local skills/commands — not app code)
 /.opencode
+
+# allow the committed env template
+!.env.example

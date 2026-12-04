@@ -28,7 +28,7 @@ Data is private per account — every table is protected by Postgres row-level s
 git clone <your-repo-url>
 cd finora
 npm install
-cp .env.local.example .env.local   # then fill in the values (see below)
+cp .env.example .env.local                      # then fill in the values (see below)
 npm run dev
 ```
 
