@@ -3,7 +3,7 @@
 **Full name:** Finora – AI-Powered Smart Financial Advisor
 **Tagline:** Your Money. Your Clarity.
 **Version:** 1.0 (MVP)
-**Status:** Draft for approval — no features implemented yet
+**Status:** Implemented and verified — Phases 1–7 complete (see `Tasks.md`); Phase 8 deployment pending
 **Type:** Personal finance management website with an AI chat assistant
 
 ---
@@ -225,12 +225,12 @@ If any of these threaten the deadline, they are cut — the five core sections a
 
 | # | Assumption | Needs confirmation? |
 |---|-----------|---------------------|
-| A-1 | Single currency per deployment; display symbol held in one config constant (default `$`) | Yes — tell me if you want `₹` |
+| A-1 | Single currency per deployment; display symbol held in one config constant (default `$`) | **Resolved 2026-12-04:** keeping `$` (USD) — all UI, tests and smoke checks use it. To switch to `₹`, change the one `CURRENCY` constant in `lib/utils.ts` |
 | A-2 | Auth is email + password only (Supabase); no Google login | Yes if you want social login |
 | A-3 | Chat thread kept for the current session; persistence optional (see §13) | Optional |
 | A-4 | Transactions are single-entry (no transfer between own accounts) | Assumed final |
 | A-5 | Budget is one amount per calendar month (no per-category budgets) | Assumed final |
 | A-6 | AI gives educational guidance only, with a visible disclaimer | Assumed final |
 
-Nothing in this PRD is implemented yet. Tasks.md tracks progress; a task is only marked
+This PRD is implemented (see `Tasks.md`); a task is only marked
 complete after it is implemented **and** verified.

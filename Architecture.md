@@ -309,13 +309,14 @@ rows of account B.
 
 ```bash
 # Supabase (public = safe to expose to browser)
+# (config.ts accepts either name — this project uses the modern PUBLISHABLE_KEY)
 NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 
 # AI (server-only — never prefix with NEXT_PUBLIC_)
 OPENAI_API_KEY=
 GROQ_API_KEY=
-AI_PROVIDER=openai
+AI_PROVIDER=groq
 AI_MODEL=            # optional override
 ```
 

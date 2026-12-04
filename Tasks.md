@@ -3,7 +3,7 @@
 Living progress tracker. **Mark a task complete only after it is implemented AND verified**
 (Rules.md §20: lint + typecheck + build + manual smoke of that feature).
 
-- **Status:** Phases 1 ✅, 3 ✅, 4 ✅, 5 ✅, 6 ✅ verified; Phase 2 code complete (2.9 ✅ visual check done); Phase 7 ✅ (browser smoke checklist `SMOKE-CHECKLIST.md` run 2026-12-04: **46/46 checks PASS**, items 1–24 all pass — 7.2/7.5/7.6/7.7/7.8 ticked; 6.7 OpenAI live switch still outstanding); Phase 8 not started. Leftover test users `finora.smoke.a/b@example.com` in Supabase.
+- **Status:** Phases 1 ✅, 3 ✅, 4 ✅, 5 ✅, 6 ✅ verified; Phase 2 code complete (2.9 ✅ visual check done); Phase 7 ✅ (browser smoke checklist `SMOKE-CHECKLIST.md` run 2026-12-04: **46/46 checks PASS**, items 1–24 all pass — 7.2/7.5/7.6/7.7/7.8 ticked; 6.7 OpenAI live switch still outstanding); Phase 8 part 1 ✅ (8.1 local git repo + clean history, 8.5 README, 8.6 docs sync incl. A-1 resolved to `$`, 8.7 `DEMO-SCRIPT.md`) — **8.1 remote push + 8.2–8.4 blocked on GitHub/Vercel credentials**. Leftover test users `finora.smoke.a/b@example.com` in Supabase.
 - **How to use:** work top-down within a phase; a phase's dependencies must be done first.
 - **Legend:** `Depends on` = task IDs that must be complete first.
 
@@ -118,13 +118,13 @@ Living progress tracker. **Mark a task complete only after it is implemented AND
 ## Phase 8 — Deployment and final documentation
 **Depends on:** Phase 7 · **Relevant docs:** PRD.md §14, Architecture.md §14
 
-- [ ] **8.1** GitHub repo (clean history, no `.env.local`, `.gitignore` verified)
-- [ ] **8.2** Create Vercel project; set all env vars in dashboard (never in code)
-- [ ] **8.3** Deploy; set Supabase redirect URLs for the production domain
-- [ ] **8.4** Post-deploy smoke: full checklist on the live URL (desktop + mobile browser)
-- [ ] **8.5** README: what Finora is, how to run locally, env var list (names only), how it was built
-- [ ] **8.6** Final docs sync: PRD/Architecture/Design/Tasks reflect reality; assumption A-1 (currency) resolved
-- [ ] **8.7** Presentation prep: 3-minute demo script (add → budget → AI question)
+- [x] **8.1** GitHub repo (clean history, no `.env.local`, `.gitignore` verified) — ✅ local repo done 2026-12-04: `git init` + single clean initial commit (`3a795fb`, 97 files); verified `.env.local` ignored (`.env*` rule) and not in the index; `.opencode/` (agent tooling) git-ignored; stray `resp.json` removed; dead `lib/demo/sample-data.ts` deleted in the next commit (recoverable from `3a795fb`). ⏳ GitHub remote/push pending: `gh` CLI absent, no credentials — needs the owner to create the GitHub repo or auth `gh`/`git remote add`
+- [ ] **8.2** Create Vercel project; set all env vars in dashboard (never in code) — ⛔ blocked: needs your Vercel account (CLI absent). Env names ready in README/Architecture §14
+- [ ] **8.3** Deploy; set Supabase redirect URLs for the production domain — ⛔ blocked on 8.2
+- [ ] **8.4** Post-deploy smoke: full checklist on the live URL (desktop + mobile browser) — ⛔ blocked on 8.3
+- [x] **8.5** README: what Finora is, how to run locally, env var list (names only), how it was built — ✅ 2026-12-04: rewritten from the create-next-app default; covers all four required parts + scripts + docs map + stack
+- [x] **8.6** Final docs sync: PRD/Architecture/Design/Tasks reflect reality; assumption A-1 (currency) resolved — ✅ 2026-12-04: PRD status no longer says "no features implemented yet" (header + §15 line); **A-1 resolved as `$`/USD** (one `CURRENCY` constant in `lib/utils.ts` switches to `₹`); Architecture §14 env names corrected to `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` + `AI_PROVIDER=groq` (actual value); Design.md checked — no stale/draft markers; Tasks.md is current
+- [x] **8.7** Presentation prep: 3-minute demo script (add → budget → AI question) — ✅ 2026-12-04: `DEMO-SCRIPT.md` with timed beats (hook → add → dashboard → budget → AI grounded + honest-gap questions → privacy → close), failure contingency table, and a timing rule (cut privacy before the AI beat)
 
 **Acceptance criteria:** live URL works for a fresh sign-up; local setup reproducible from README alone; all six documents consistent; zero incomplete-but-ticked tasks.
 
