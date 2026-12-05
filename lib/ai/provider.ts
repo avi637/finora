@@ -30,10 +30,13 @@ export function getAIConfig(): AIConfig {
   }
 
   const provider = raw;
-  const apiKey =
+  // Trim so stray spaces/newlines pasted into hosting env settings don't
+  // turn a valid key into a "401 Invalid API Key" from the provider.
+  const apiKey = (
     provider === "openai"
       ? process.env.OPENAI_API_KEY
-      : process.env.GROQ_API_KEY;
+      : process.env.GROQ_API_KEY
+  )?.trim();
 
   if (!apiKey) {
     throw new Error(
