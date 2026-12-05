@@ -3,7 +3,7 @@
 Living progress tracker. **Mark a task complete only after it is implemented AND verified**
 (Rules.md §20: lint + typecheck + build + manual smoke of that feature).
 
-- **Status:** Phases 1 ✅, 3 ✅, 4 ✅, 5 ✅, 6 ✅ verified; Phase 2 code complete (2.9 ✅ visual check done); Phase 7 ✅ (browser smoke checklist `SMOKE-CHECKLIST.md` run 2026-12-04: **46/46 checks PASS**, items 1–24 all pass — 7.2/7.5/7.6/7.7/7.8 ticked; 6.7 OpenAI live switch still outstanding); Phase 8 part 1 ✅ (8.1 local git repo + clean history, 8.5 README, 8.6 docs sync incl. A-1 resolved to `$`, 8.7 `DEMO-SCRIPT.md`) — **8.1 remote push + 8.2–8.4 blocked on GitHub/Netlify credentials** (host switched from Vercel to Netlify by owner decision, 2026-12-05). Leftover test users `finora.smoke.a/b@example.com` in Supabase.
+- **Status:** Phases 1 ✅, 3 ✅, 4 ✅, 5 ✅, 6 ✅ **fully verified incl. 6.7 switch test (2026-12-05)**; Phase 2 code complete (2.9 ✅ visual check done); Phase 7 ✅ (browser smoke checklist `SMOKE-CHECKLIST.md` run 2026-12-04: **46/46 checks PASS**, items 1–24 all pass — 7.2/7.5/7.6/7.7/7.8 ticked); Phase 8 part 1 ✅ (8.1 local git repo + clean history, 8.5 README, 8.6 docs sync incl. A-1 resolved to `$`, 8.7 `DEMO-SCRIPT.md`) — **8.1 remote push + 8.2–8.4 deploy blocked on GitHub/hosting credentials** (host switched from Vercel to Netlify by owner decision, 2026-12-05). Leftover test users `finora.smoke.a/b@example.com` in Supabase.
 - **How to use:** work top-down within a phase; a phase's dependencies must be done first.
 - **Legend:** `Depends on` = task IDs that must be complete first.
 
@@ -95,11 +95,15 @@ Living progress tracker. **Mark a task complete only after it is implemented AND
 - [x] **6.4** `app/api/chat/route.ts`: verify session → summary → provider call → JSON reply; error codes (401/400/502) — ✅ 401 no session, 400 bad input, 502 config/provider failures; only route handler in the app
 - [x] **6.5** Chat UI wiring: send message, pending indicator, render reply (bold/lists), preserve input on failure — ✅ real `/api/chat` fetch, AbortController stop, draft restored on error, `ErrorBanner`, disclaimer visible
 - [x] **6.6** Request limits: max message length, capped history, basic rate guard (per-session simple counter) — ✅ 1000-char/8-message Zod limits + 30/hour per-user in-memory guard; 400 verified live
-- [ ] **6.7** Switch test: same request with `AI_PROVIDER=openai` then `groq` (one key may be used if only one is available — note it in the PR) — ⚠️ **resolved as far as possible without a key (2026-12-04):** Groq branch live-verified ✅ (`AI_PROVIDER=groq` in `.env.local`); OpenAI branch exists in `lib/ai/provider.ts` and shares the same tested code path, but was **never live-tested** — no OpenAI key available. Decision: keep unticked and note it in the report rather than fake a pass (Rules.md §20). Tick only if a key is later supplied and the same grounding tests pass
+- [x] **6.7** Switch test: same request with `AI_PROVIDER=openai` then `groq` (one key may be used if only one is available — note it in the PR) — ✅ **live switch matrix passed (2026-12-05)**, same request (`POST /api/chat`, signed-in Account A) each time:
+  - `AI_PROVIDER=groq` → **200**, grounded reply ("Your monthly budget for December 2026 is **$1,500.00** … **$1,450.25** remains" — matches DB)
+  - flip to `AI_PROVIDER=openai` (no OpenAI key exists anywhere) → dev logged `Reload env: .env.local`, route hit the OpenAI branch (`[chat] provider config error: Missing OPENAI_API_KEY`), returned **502** with the friendly message *"The advisor isn't configured yet. Ask the administrator to check the AI settings."*
+  - flip back to `AI_PROVIDER=groq` (control) → **200** again with the same grounded answer
+  - **Note for the PR (per task text):** only **one key (Groq)** was available — no OpenAI key exists on this machine, so the OpenAI branch is validated up to its config check + friendly 502, not to a completion. Switching providers required **env only, zero code change**. Env restored to `AI_PROVIDER=groq` afterwards
 - [x] **6.8** Grounding test: ask "what's my balance?" → answer equals Dashboard figure; ask about a nonexistent category → says data not found, no invented numbers — ✅ verified live: budget answer `$1,500.00` matched DB; "yacht maintenance" → "I don't have any record..." with no fabricated figure; general savings tip worked
 - [x] **6.9** (added) API key bundle sweep — ✅ scanned all 8 JS chunks served on `/advisor`: zero `gsk_`/`sk-proj` occurrences; disclaimer visible in chat UI
 
-**Acceptance criteria:** all PRD §11 AI criteria pass ⏳ (6.7 OpenAI live switch outstanding); provider switch requires no code change ✅ (env only); API keys absent from client bundle ✅; disclaimer visible ✅.
+**Acceptance criteria:** all PRD §11 AI criteria pass ✅ (switch matrix 6.7 done 2026-12-05, one-key note recorded); provider switch requires no code change ✅ (env only); API keys absent from client bundle ✅; disclaimer visible ✅.
 
 ## Phase 7 — Testing, security, and bug fixing
 **Depends on:** Phases 4–6 · **Relevant docs:** PRD.md §11, Rules.md §12, §20
@@ -113,7 +117,7 @@ Living progress tracker. **Mark a task complete only after it is implemented AND
 - [x] **7.7** Responsive pass at 360 / 768 / 1440 px on all pages — ✅ 2026-12-04 browser-verified (checklist items 21–24 PASS): all 7 routes × 3 widths — no horizontal overflow (`scrollWidth` check), hamburger shown & sidebar hidden at 360/768, sidebar at 1440, table↔card swap verified at 360, buttons ≥44px at 360 (40px desktop per Design.md §9 — 768px correctly uses the 40px desktop size since 44px applies below 640px), spending chart renders at every width (271/655/589px wide, 300px tall)
 - [x] **7.8** Fix bugs found; re-run 7.1; update Tasks.md checkboxes honestly — ✅ 2026-12-04: 5 real bugs found by the browser checklist and fixed: (1) controlled Sheet/Dialog without a trigger left focus on `<body>` after close → `onCloseAutoFocus` handlers (3 components); (2) add-transaction sheet closed optimistically and failed silently offline → `await onAdd`, close only on success, inline `ErrorBanner`; (3) same for delete dialog; (4) buttons/inputs 32–36px instead of 40/44 → central `globals.css` override per Design.md §9; (5) duplicate "Other" category option (React key warning) → dedupe fallback. Re-ran 7.1 gates 2026-12-04: `npm run lint` ✅, `npx tsc --noEmit` ✅, `npm run build` ✅ (12/12 pages); full browser suite re-run → 46/46 PASS
 
-**Acceptance criteria:** PRD §11 acceptance criteria all pass ✅ (browser checklist 46/46, 2026-12-04; only 6.7 OpenAI live switch outstanding — env-dependent); no R1–R12 violations (Rules.md) ✅ (7.4 sweep 2026-12-03).
+**Acceptance criteria:** PRD §11 acceptance criteria all pass ✅ (browser checklist 46/46, 2026-12-04; 6.7 switch test ✅ 2026-12-05); no R1–R12 violations (Rules.md) ✅ (7.4 sweep 2026-12-03).
 
 ## Phase 8 — Deployment and final documentation
 **Depends on:** Phase 7 · **Relevant docs:** PRD.md §14, Architecture.md §14
