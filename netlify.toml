@@ -1,0 +1,5 @@
+# AI_PROVIDER ("openai" | "groq") and AI_MODEL are non-secret config values whose
+# values naturally appear in source code (lib/ai/provider.ts). Exclude only these
+# from secrets scanning — real keys (GROQ_API_KEY, OPENAI_API_KEY) are still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "AI_PROVIDER,AI_MODEL"
