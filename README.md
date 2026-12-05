@@ -42,7 +42,7 @@ and run it (tables, indexes, RLS policies, and a trigger that creates a profile 
 
 ## Environment variables (names only)
 
-Set in `.env.local` locally, and in the Vercel dashboard for production. Never in code.
+Set in `.env.local` locally, and in the Netlify dashboard (Site configuration → Environment variables) for production. Never in code.
 
 | Name | Purpose |
 |---|---|
@@ -79,7 +79,7 @@ lint + typecheck + build + a real smoke of the feature):
 6. **AI advisor** — `/api/chat` route, provider-agnostic (OpenAI/Groq), grounding rules
 7. **Testing & security** — quality gates, RLS cross-check, security sweep, contrast audit,
    and a 46-check browser smoke test (`SMOKE-CHECKLIST.md`)
-8. **Deployment** — GitHub + Vercel, post-deploy smoke, docs sync
+8. **Deployment** — GitHub + Netlify, post-deploy smoke, docs sync
 
 Quality gates kept green throughout: **ESLint 0 problems, TypeScript 0 errors,
 `next build` 12/12 pages**.

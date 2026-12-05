@@ -143,7 +143,7 @@ Type prefixes: `T` only for React types (`TSuspenseProps` not required elsewhere
 
 ## 14. Environment Variable Security
 
-- Secrets live in `.env.local` only (git-ignored) and Vercel env settings.
+- Secrets live in `.env.local` only (git-ignored) and Netlify env settings.
 - **AI keys are server-only**: never `NEXT_PUBLIC_`, never in client components, never logged.
 - `lib/supabase/server.ts`, `lib/ai/*` import `import 'server-only'` as a build-time guard.
 - Never commit real keys, tokens, passwords, database URLs, or user IDs to any file.

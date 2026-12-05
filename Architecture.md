@@ -19,7 +19,7 @@ Always confirm details in `node_modules/next/dist/docs/` — this version differ
 | Backend | Next.js Server Actions + 1 Route Handler | Chat streaming/parsing is the only true HTTP endpoint; everything else is an action |
 | DB + Auth | Supabase (PostgreSQL, Auth, RLS) | One service for DB, auth, and row-level security — no custom server needed |
 | AI | OpenAI API **and** Groq API, server-side, switchable | Groq is OpenAI-compatible → one SDK, a config switch, zero code change |
-| Deploy | Vercel + Git/GitHub | Zero-config Next.js hosting |
+| Deploy | Netlify + Git/GitHub | Zero-config Next.js hosting (owner decision 2026-12-05; replaces Vercel) |
 
 **Deliberately excluded:** Prisma/Drizzle (Supabase client is enough), Redux/Zustand (server state
 + local UI state only), tRPC, Redis, test frameworks beyond lint/typecheck/build (see Rules.md §18).
@@ -321,7 +321,7 @@ AI_MODEL=            # optional override
 ```
 
 Rules: `.env.local` and `.env*.local` are already git-ignored (verify, don't weaken it);
-no secrets in `NEXT_PUBLIC_*`; no placeholder secrets committed; Vercel env vars set at deploy.
+no secrets in `NEXT_PUBLIC_*`; no placeholder secrets committed; Netlify env vars set at deploy.
 
 ## 15. Error Handling
 
@@ -381,5 +381,5 @@ should import another feature's internals.
 - A-1: single currency, symbol from one constant (default `$`, confirm if you want `₹`).
 - A-3: chat persistence optional (table exists either way; MVP may skip writing to it).
 - Model IDs and provider model availability confirmed during Phase 6 setup.
-- Supabase project, API keys, and Vercel project are created by you in Phases 3 and 8 —
+- Supabase project, API keys, and Netlify site are created by you in Phases 3 and 8 —
   this document intentionally contains no credentials or URLs.

@@ -68,7 +68,7 @@ Ask **two** questions:
 
 > "Next.js 16, TypeScript, Supabase with RLS on every table, and a provider-agnostic AI
    layer — switch between OpenAI and Groq with one env var. Lint, type-check and
-   production build all green, plus a 46-check browser test. Deployable to Vercel as-is."
+   production build all green, plus a 46-check browser test. Deployable to Netlify as-is."
 
 ---
 

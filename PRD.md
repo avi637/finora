@@ -120,7 +120,7 @@ gives sensible, non-fabricated answers. Values a clean UI and clear documentatio
 | NFR-4 | Accessibility | Keyboard navigable, visible focus, AA contrast, labelled form fields |
 | NFR-5 | Data integrity | Amounts stored to 2 decimal places; one currency per deployment |
 | NFR-6 | Reliability | Every failure shows a readable error; never a blank screen or silent failure |
-| NFR-7 | Portability | Deploys to Vercel with environment variables only |
+| NFR-7 | Portability | Deploys to Netlify with environment variables only |
 
 ## 9. Feature Descriptions
 
@@ -203,7 +203,7 @@ Explicitly **not** in Finora (do not build):
 **In the MVP (must ship):**
 Auth (email/password) → Transactions CRUD + filters → Dashboard totals/chart/recent →
 Monthly budget + progress → AI chat with real-data grounding and provider switch →
-Settings (profile, logout) → responsive, accessible, light-theme UI → deployed on Vercel.
+Settings (profile, logout) → responsive, accessible, light-theme UI → deployed on Netlify.
 
 **Nice-to-have only if time remains (in priority order):**
 1. Chat history persisted across sessions (MVP may keep the thread in memory).
