@@ -9,6 +9,14 @@ import type { SessionUser } from "@/lib/types";
 import { displayNameFromEmail } from "@/lib/utils";
 
 /**
+ * The signed-in shell always reads the session at request time (Rules.md §3 —
+ * an auth check must never be cached), so these routes can't navigate
+ * "instantly" by design. Declaring it here stops the dev overlay from
+ * flagging every navigation as an insight (Next.js instant-navigation docs).
+ */
+export const instant = false;
+
+/**
  * Shell for the five signed-in sections (Architecture §8).
  *
  * The session read happens here, server-side, behind a `<Suspense>` boundary
