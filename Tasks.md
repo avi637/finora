@@ -132,6 +132,18 @@ Living progress tracker. **Mark a task complete only after it is implemented AND
 
 **Acceptance criteria:** live URL works for a fresh sign-up; local setup reproducible from README alone; all six documents consistent; zero incomplete-but-ticked tasks.
 
+## Phase 9 — Owner-requested changes (2026-12-21)
+**Depends on:** Phases 1–7 · **Relevant docs:** Rules.md §9, §20; Design.md §2–3
+
+Four changes requested directly by the owner (outside PRD §12 — this section is the approval record per R9):
+
+- [x] **9.1** Bigger Finora logo — ✅ one component (`components/layout/wordmark.tsx`) used by the sidebar, mobile bar, and auth pages: box `size-7 → size-12` (48px), word `15px → text-3xl` (30px) after the owner's follow-up "make it bigger"; gates green, compiled production CSS contains the classes, login HTML carries them (final visual check is the owner's to make)
+- [ ] **9.2** Expenses can never exceed income (error + notification) — ⏳ **code complete, gates green** (`npm run lint` ✅, `npx tsc --noEmit` ✅, `npm run build` ✅): new DAL `getLifetimeTotals()` (all-time income/expense); `addTransactionAction` blocks an expense whose projected total passes income and returns `code: "expense-over-income"` with both totals in the message; `transactions-view` raises `toast.error` beside the inline `ErrorBanner`. **Browser smoke pending a signed-in session — same credential blocker as 8.4** (tick after trying an expense past income in a real account)
+- [ ] **9.3** Advisor answers money questions only — ⏳ **code complete, gates green**: `lib/ai/prompts.ts` rule 7 makes the model reply with the fixed line *"I'm only a financial advisor — please ask me a question about your money."* for any non-finance question. **Chat smoke pending a signed-in session — same blocker as 8.4**
+- [x] **9.4** Forgot password on the login page — ✅ gates green + HTTP smoke: login link → `/forgot-password` (emails a reset link via `sendPasswordReset`; redirect URL built from server headers, never client input) → `/reset-password` (waits for the recovery session, then `updatePassword` → `/dashboard`); `proxy.ts` exempts both recovery routes — `/forgot-password` and `/reset-password` return 200 signed-out while `/dashboard` still 307s to `/login`; new Zod schemas `forgotPasswordSchema` / `resetPasswordSchema`. **Email delivery itself still needs 8.3's Supabase redirect URLs + SMTP config** — until then the flow stops at the "check your inbox" message
+
+**Acceptance criteria:** `npm run lint` ✅ / `npx tsc --noEmit` ✅ / `npm run build` ✅ (14 pages, incl. `/forgot-password` + `/reset-password`) ✅; HTTP smoke of the new routes ✅; 9.2/9.3 browser smoke outstanding until 8.4's session credentials arrive.
+
 ---
 
 ## Notes
