@@ -186,6 +186,41 @@ export const getDashboardTotals = cache(async (): Promise<{
   };
 });
 
+/**
+ * All-time income and expense totals for the signed-in user — used to block
+ * expenses that would push total spending above total income (owner rule).
+ * Same row-summing approach as `getDashboardTotals`.
+ */
+export const getLifetimeTotals = cache(async (): Promise<{
+  income: number;
+  expense: number;
+}> => {
+  const user = await getCurrentUser();
+  if (!user) throw new Error("Your session expired — sign in again.");
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("transactions")
+    .select("type, amount")
+    .eq("user_id", user.id);
+  throwIfDbError("lifetime totals", error);
+
+  let income = 0;
+  let expense = 0;
+  for (const row of data ?? []) {
+    if (row.type === "income") {
+      income += Number(row.amount);
+    } else {
+      expense += Number(row.amount);
+    }
+  }
+
+  return {
+    income: Math.round(income * 100) / 100,
+    expense: Math.round(expense * 100) / 100,
+  };
+});
+
 /** Budget for a given month, or null when none was set (task 5.5). */
 export const getBudget = cache(async (month: string): Promise<Budget | null> => {
   const user = await getCurrentUser();

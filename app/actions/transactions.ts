@@ -4,19 +4,26 @@ import { revalidatePath } from "next/cache";
 import {
   addTransaction,
   deleteTransaction,
+  getLifetimeTotals,
 } from "@/lib/supabase/queries";
 import {
   firstValidationMessage,
   transactionSchema,
 } from "@/lib/validators/transaction";
+import { formatCurrency } from "@/lib/utils";
 
 /** Shape consumed by `useActionState` in the add form (Rules.md §9). */
-export type TransactionFormState = { ok: boolean; message: string } | null;
+export type TransactionFormState = {
+  ok: boolean;
+  message: string;
+  /** Machine-readable failure reason so the UI can raise a notification. */
+  code?: "expense-over-income";
+} | null;
 
 /**
- * Add transaction: validate → DAL (which resolves the session) → revalidate.
- * Every action re-verifies the session via the DAL (Rules.md §13); direct
- * POSTs to this action cannot bypass that.
+ * Add transaction: validate → block expenses above income → DAL (which
+ * resolves the session) → revalidate. Every action re-verifies the session
+ * via the DAL (Rules.md §13); direct POSTs to this action cannot bypass that.
  */
 export async function addTransactionAction(
   _prevState: TransactionFormState,
@@ -33,6 +40,21 @@ export async function addTransactionAction(
   }
 
   try {
+    // Owner rule: total expenses must never exceed total income. The check
+    // runs server-side (the authority) with real totals from the DAL.
+    if (parsed.data.type === "expense") {
+      const totals = await getLifetimeTotals();
+      const projectedExpense =
+        Math.round((totals.expense + parsed.data.amount) * 100) / 100;
+      if (projectedExpense > totals.income) {
+        return {
+          ok: false,
+          code: "expense-over-income",
+          message: `You can't add this expense — it would push your expenses (${formatCurrency(projectedExpense)}) above your income (${formatCurrency(totals.income)}). Add income first, or enter a smaller amount.`,
+        };
+      }
+    }
+
     await addTransaction({
       type: parsed.data.type,
       category: parsed.data.category,

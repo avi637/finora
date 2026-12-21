@@ -158,6 +158,11 @@ export function TransactionsView({
       const result = await addTransactionAction(null, formData);
       if (!result?.ok) {
         setActionError(result?.message ?? "Could not add the transaction.");
+        // Notification on top of the inline banner when the expense would
+        // exceed income — the user must see why the add was refused.
+        if (result?.code === "expense-over-income") {
+          toast.error(result.message);
+        }
         return false;
       }
       toast.success(result.message);
