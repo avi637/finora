@@ -33,3 +33,13 @@ export const signUpSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
 });
+
+/** "Forgot password?" — only an email address is needed to send the link. */
+export const forgotPasswordSchema = z.object({
+  email: emailSchema,
+});
+
+/** New password entered on the /reset-password page. */
+export const resetPasswordSchema = z.object({
+  password: passwordSchema,
+});
