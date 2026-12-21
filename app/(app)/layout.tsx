@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Sidebar } from "@/components/layout/sidebar";
 import { getSessionProfile } from "@/lib/supabase/queries";
@@ -15,6 +16,9 @@ import { displayNameFromEmail } from "@/lib/utils";
  * redirects — this is the real check (Rules.md §3): no session → /login.
  */
 async function SessionChrome() {
+  // The session read checks token expiry with `Date.now()` — defer to
+  // request time (Cache Components), same as the dashboard/budget pages.
+  await connection();
   const session = await getSessionProfile();
   if (!session) {
     redirect("/login");
