@@ -65,6 +65,14 @@ export default function LoginPage() {
               required
               aria-invalid={invalid}
             />
+            <div className="flex justify-end">
+              <Link
+                href="/forgot-password"
+                className="text-sm font-medium text-primary-hover hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           {state && !state.ok ? <ErrorBanner message={state.message} /> : null}

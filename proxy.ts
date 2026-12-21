@@ -46,10 +46,15 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const isAuthPage = path === "/login" || path === "/signup";
+  // Password-recovery pages: reachable while signed out (the email link
+  // lands here before a session exists) and never bounced when a session
+  // appears mid-reset — /login and /signup keep their redirect rules.
+  const isRecoveryPage =
+    path === "/forgot-password" || path === "/reset-password";
   const isApiRoute = path.startsWith("/api");
 
   // Signed out → login (API routes handle their own 401 JSON instead).
-  if (!user && !isAuthPage && !isApiRoute) {
+  if (!user && !isAuthPage && !isRecoveryPage && !isApiRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
